@@ -118,7 +118,7 @@ void send_address_value(const char *address, float value) {
 #include "osc_chorus.hpp"
 #include "osc_reverb.hpp"
 
-void on_receive(oscpkt::Message* msg, void* arg) {
+void on_receive(oscpkt::Message* msg, const char* addr, void* arg) {
 	// printf("received %s\n", msg->addressPattern().c_str());
 	wahwah->receive(msg);
 	receive_compressor(msg);
